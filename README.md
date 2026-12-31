@@ -1,4 +1,4 @@
-# 🎀 Little Steps 365
+# Little Steps 365
 
 ### Your cozy little space to make every day count.
 
