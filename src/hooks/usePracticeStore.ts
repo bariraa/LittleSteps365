@@ -85,12 +85,29 @@ export function usePracticeStore() {
     });
   }, []);
 
+  const replaceStore = useCallback(
+    (next: PracticeStore): { ok: true } | { ok: false; error: string } => {
+      try {
+        saveStore(next);
+      } catch {
+        return {
+          ok: false,
+          error: 'Could not save imported data to browser storage. Your previous data is unchanged.',
+        };
+      }
+      setStore(next);
+      return { ok: true };
+    },
+    [],
+  );
+
   return {
     store,
     getDay,
     addProblem,
     updateProblem,
     removeProblem,
+    replaceStore,
   };
 }
 

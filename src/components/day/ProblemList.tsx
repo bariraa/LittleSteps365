@@ -24,7 +24,7 @@ export function ProblemList({ problems, readOnly = false, onEdit, onDelete }: Pr
           key={problem.id}
           className="flex items-start justify-between gap-3 rounded-3xl bg-white/75 px-4 py-3 shadow-sm"
         >
-          <div>
+          <div className="min-w-0 flex-1 wrap-anywhere">
             <p className="font-bold text-[var(--ink)]">
               #{problem.number}
               {problem.title ? (
@@ -32,7 +32,9 @@ export function ProblemList({ problems, readOnly = false, onEdit, onDelete }: Pr
               ) : null}
             </p>
             {problem.note ? (
-              <p className="mt-1 text-sm text-[var(--ink-soft)]">{problem.note}</p>
+              <p className="mt-1 whitespace-pre-wrap text-sm text-[var(--ink-soft)]">
+                {problem.note}
+              </p>
             ) : null}
           </div>
           {!readOnly ? (

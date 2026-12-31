@@ -79,7 +79,7 @@ export function ProblemForm({
           value={note}
           onChange={(e) => setNote(e.target.value)}
           rows={2}
-          className="w-full resize-none rounded-2xl border border-[rgba(92,74,58,0.12)] bg-white px-3 py-2.5 outline-none ring-[var(--pink)] focus:ring-2"
+          className="w-full max-h-48 resize-y rounded-2xl border border-[rgba(92,74,58,0.12)] bg-white px-3 py-2.5 outline-none ring-[var(--pink)] focus:ring-2"
           placeholder="Hash map approach…"
         />
       </div>

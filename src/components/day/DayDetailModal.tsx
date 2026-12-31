@@ -56,7 +56,10 @@ export function DayDetailModal({ dateKey, day, onClose, onAdd, onUpdate, onRemov
             problems={problems}
             readOnly={readOnly}
             onEdit={(problem) => setEditing(problem)}
-            onDelete={(id) => onRemove(dateKey, id)}
+            onDelete={(id) => {
+              if (editing?.id === id) setEditing(null);
+              onRemove(dateKey, id);
+            }}
           />
 
           {!readOnly ? (
